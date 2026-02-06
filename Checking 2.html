@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Rose Day ❤️</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(to top, #ffdde1, #ee9ca7);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .message {
+        position: absolute;
+        top: 35%;
+        width: 100%;
+        text-align: center;
+        color: #b3003b;
+        z-index: 10;
+        padding: 20px;
+    }
+
+    .message h1 {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .message p {
+        font-size: 22px;
+        max-width: 700px;
+        margin: auto;
+        line-height: 1.6;
+    }
+
+    .rose {
+        position: absolute;
+        bottom: -50px;
+        font-size: 30px;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-120vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="message">
+    <h1>🌹 Happy Rose Day 🌹</h1>
+    <p>
+        Among all the roses in the world,<br>
+        you are the one that makes my heart bloom ❤️<br><br>
+        Every rose here is a reminder of how special you are to me.
+    </p>
+</div>
+
+<script>
+    const roses = ["🌹", "🌸", "💐", "🥀"];
+
+    function createRose() {
+        const rose = document.createElement("div");
+        rose.classList.add("rose");
+        rose.innerText = roses[Math.floor(Math.random() * roses.length)];
+
+        rose.style.left = Math.random() * 100 + "vw";
+        rose.style.fontSize = Math.random() * 25 + 20 + "px";
+        rose.style.animationDuration = Math.random() * 5 + 6 + "s";
+
+        document.body.appendChild(rose);
+
+        setTimeout(() => {
+            rose.remove();
+        }, 12000);
+    }
+
+    setInterval(createRose, 300);
+</script>
+
+</body>
+</html>
